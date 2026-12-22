@@ -96,7 +96,7 @@ resource "terraform_data" "cluster_create" {
       "aws configure set aws_secret_access_key ${local.aws_secret_key}",
       "aws configure set region us-east-1",
       "aws sts get-caller-identity",
-      "eksctl version && kubectl version --client",
+      "eksctl version && kubectl version --client && k9s version --short && command -v kubens",
       "eksctl create cluster -f ${local.eks_yaml}",
       "kubectl get nodes",
     ]
